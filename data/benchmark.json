@@ -1,0 +1,10 @@
+[
+ {"question":"What is the total revenue in 2025?","sql":"SELECT ROUND(SUM(f.revenue),2) FROM fact_sales f JOIN dim_date d ON f.date_id=d.date_id WHERE d.year=2025"},
+ {"question":"Revenue by product category","sql":"SELECT p.category, ROUND(SUM(f.revenue),2) FROM fact_sales f JOIN dim_product p ON f.product_id=p.product_id GROUP BY p.category"},
+ {"question":"Top 5 customers by revenue","sql":"SELECT c.customer_name, ROUND(SUM(f.revenue),2) r FROM fact_sales f JOIN dim_customer c ON f.customer_id=c.customer_id GROUP BY c.customer_name ORDER BY r DESC LIMIT 5"},
+ {"question":"How many sales were made in each city?","sql":"SELECT c.city, COUNT(*) FROM fact_sales f JOIN dim_customer c ON f.customer_id=c.customer_id GROUP BY c.city"},
+ {"question":"Average discount by customer segment","sql":"SELECT c.segment, ROUND(AVG(f.discount),4) FROM fact_sales f JOIN dim_customer c ON f.customer_id=c.customer_id GROUP BY c.segment"},
+ {"question":"Quarterly revenue for 2026","sql":"SELECT d.quarter, ROUND(SUM(f.revenue),2) FROM fact_sales f JOIN dim_date d ON f.date_id=d.date_id WHERE d.year=2026 GROUP BY d.quarter"},
+ {"question":"Which product has sold the most units?","sql":"SELECT p.product_name, SUM(f.quantity) q FROM fact_sales f JOIN dim_product p ON f.product_id=p.product_id GROUP BY p.product_name ORDER BY q DESC LIMIT 1"},
+ {"question":"Revenue from Electronics in Pune","sql":"SELECT ROUND(SUM(f.revenue),2) FROM fact_sales f JOIN dim_product p ON f.product_id=p.product_id JOIN dim_customer c ON f.customer_id=c.customer_id WHERE p.category='Electronics' AND c.city='Pune'"}
+]
